@@ -64,6 +64,11 @@ export function BrandRotator() {
                 );
             });
             tl.to({}, { duration: HOLD });
+
+            // Rests while the hero is off screen, so it doesn't lay out the page on every frame of a scroll.
+            const observer = new IntersectionObserver(([entry]) => tl.paused(!entry.isIntersecting));
+            observer.observe(root);
+            return () => observer.disconnect();
           },
         );
       });

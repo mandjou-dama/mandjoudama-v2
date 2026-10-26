@@ -85,6 +85,34 @@ export function WorkGrid({ grid, counts, filter }: Props & { filter: Filter }) {
     return () => observer.disconnect();
   }, []);
 
+  // Cards ignore hover while the page scrolls (see Card.module.scss), so the column under a resting
+  // cursor doesn't shift as cards pass beneath it. The card open when a scroll begins stays open.
+  useEffect(() => {
+    const root = document.documentElement;
+    let held: Element | null = null;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const settle = () => {
+      root.removeAttribute("data-scrolling");
+      held?.removeAttribute("data-held");
+      held = null;
+    };
+    const onScroll = () => {
+      if (!root.hasAttribute("data-scrolling")) {
+        held = sectionRef.current?.querySelector("article:hover") ?? null;
+        held?.setAttribute("data-held", "");
+        root.setAttribute("data-scrolling", "");
+      }
+      clearTimeout(timer);
+      timer = setTimeout(settle, 200);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      clearTimeout(timer);
+      settle();
+    };
+  }, []);
+
   // Greedy masonry: each item goes to the currently shortest column, keeping the curated order row by row.
   const columns = useMemo(() => {
     if (!layout) return null;
