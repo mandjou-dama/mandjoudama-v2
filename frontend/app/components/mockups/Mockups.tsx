@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { CSSProperties, Ref } from "react";
 
 import type { Palette, Project, Slide } from "@/lib/projects";
@@ -19,6 +20,15 @@ function paletteVars(palette: Partial<Palette>): CSSProperties {
 
 function cx(...names: (string | false | undefined)[]) {
   return names.filter(Boolean).join(" ");
+}
+
+/** A real screenshot fills the screen; the drawn island stays on top, where the real one would be. */
+function PhoneShot({ src }: { src: string }) {
+  return (
+    <div className={styles.shot}>
+      <Image src={src} alt="" fill sizes="(min-width: 880px) 400px, 70vw" />
+    </div>
+  );
 }
 
 function PhoneSlide({ title, ink, hero = 96 }: { title: string; ink?: string; hero?: number }) {
@@ -80,9 +90,13 @@ export function PhoneMockup({ project, slides = [{}], index = 0, className, styl
         <div className={styles.phoneScreen}>
           <span className={styles.island} />
           <div className={styles.track} style={{ transform: `translateX(${-index * 100}%)` }}>
-            {slides.map((slide, i) => (
-              <PhoneSlide key={i} title={project.title} ink={slide.ink} hero={slide.hero} />
-            ))}
+            {slides.map((slide, i) =>
+              slide.screen ? (
+                <PhoneShot key={i} src={slide.screen} />
+              ) : (
+                <PhoneSlide key={i} title={project.title} ink={slide.ink} hero={slide.hero} />
+              ),
+            )}
           </div>
         </div>
       </div>
@@ -131,16 +145,26 @@ export function DatedPhoneMockup({
 }
 
 type BrowserProps = {
-  project: Pick<Project, "title" | "palette" | "url">;
+  project: Pick<Project, "title" | "palette" | "url" | "page">;
   className?: string;
   style?: CSSProperties;
   ref?: Ref<HTMLDivElement>;
   anchor?: boolean;
   /** The scrolling page inside the window, for the video preview. */
   pageRef?: Ref<HTMLDivElement>;
+  /** The real page's rendered width, for next/image; defaults to the lightbox's and case study's. */
+  sizes?: string;
 };
 
-export function BrowserMockup({ project, className, style, ref, pageRef, anchor }: BrowserProps) {
+export function BrowserMockup({
+  project,
+  className,
+  style,
+  ref,
+  pageRef,
+  anchor,
+  sizes = "(min-width: 1100px) 1040px, 100vw",
+}: BrowserProps) {
   return (
     <div
       ref={ref}
@@ -155,28 +179,47 @@ export function BrowserMockup({ project, className, style, ref, pageRef, anchor 
         <span />
         <span className={styles.url}>{project.url}</span>
       </div>
-      <div ref={pageRef} className={styles.page}>
-        <div className={styles.nav}>
-          <span />
-          <div>
-            <i />
-            <i />
-            <i />
-          </div>
+      {project.page ? (
+        <div ref={pageRef} className={styles.pageShot}>
+          <Image
+            src={project.page.src}
+            alt=""
+            width={project.page.width}
+            height={project.page.height}
+            sizes={sizes}
+          />
         </div>
-        <div className={styles.siteTitle}>{project.title}</div>
-        <div className={styles.subBar} />
-        <div className={styles.gallery}>
-          <span />
-          <span />
-          <span />
+      ) : (
+        <DrawnPage title={project.title} pageRef={pageRef} />
+      )}
+    </div>
+  );
+}
+
+/** The drawn page of a browser mockup, for projects without a real screenshot. */
+function DrawnPage({ title, pageRef }: { title: string; pageRef?: Ref<HTMLDivElement> }) {
+  return (
+    <div ref={pageRef} className={styles.page}>
+      <div className={styles.nav}>
+        <span />
+        <div>
+          <i />
+          <i />
+          <i />
         </div>
-        <div className={styles.sectionBar} />
-        <div className={styles.subBar} />
-        <div className={styles.pair}>
-          <span />
-          <span />
-        </div>
+      </div>
+      <div className={styles.siteTitle}>{title}</div>
+      <div className={styles.subBar} />
+      <div className={styles.gallery}>
+        <span />
+        <span />
+        <span />
+      </div>
+      <div className={styles.sectionBar} />
+      <div className={styles.subBar} />
+      <div className={styles.pair}>
+        <span />
+        <span />
       </div>
     </div>
   );

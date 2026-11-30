@@ -43,6 +43,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   const study = project.caseStudy;
   const next = nextProject(project, projects);
   const slides = project.slides ?? [{}, { hero: 120 }, { hero: 64 }];
+  // Side phones repeat neither a real screen nor fall back to drawn ones next to it.
+  const sides = slides.length >= 3 || !slides[0].screen;
   const stageStyle = { "--bg": project.palette.bg } as CSSProperties;
 
   return (
@@ -100,9 +102,9 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           <div className={styles.stage} style={stageStyle}>
             {project.device === "phone" ? (
               <>
-                <PhoneMockup project={project} slides={[slides[1] ?? {}]} className={styles.phoneSide} />
+                {sides && <PhoneMockup project={project} slides={[slides[1] ?? {}]} className={styles.phoneSide} />}
                 <PhoneMockup project={project} slides={[slides[0]]} className={styles.phoneMain} />
-                <PhoneMockup project={project} slides={[slides[2] ?? {}]} className={styles.phoneSide} />
+                {sides && <PhoneMockup project={project} slides={[slides[2] ?? {}]} className={styles.phoneSide} />}
               </>
             ) : (
               <BrowserMockup project={project} className={styles.browser} />
@@ -113,10 +115,14 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         <Story body={body} />
 
         <div className={styles.figures}>
-          {study.figures.map((caption, i) => (
+          {study.figures.map(({ caption, screen }, i) => (
             <figure key={caption} className={styles.figure} data-reveal="">
               <div className={styles.figureStage} style={stageStyle}>
-                <PhoneMockup project={project} slides={[slides[(i + 1) % slides.length]]} className={styles.figurePhone} />
+                <PhoneMockup
+                  project={project}
+                  slides={[screen ? { screen } : slides[(i + 1) % slides.length]]}
+                  className={styles.figurePhone}
+                />
               </div>
               <figcaption>{caption}</figcaption>
             </figure>
@@ -139,7 +145,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
               {next.device === "phone" ? (
                 <PhoneMockup project={next} slides={next.slides?.slice(0, 1)} className={styles.peekPhone} />
               ) : (
-                <BrowserMockup project={next} className={styles.peekBrowser} />
+                <BrowserMockup project={next} className={styles.peekBrowser} sizes="360px" />
               )}
             </span>
           </Link>

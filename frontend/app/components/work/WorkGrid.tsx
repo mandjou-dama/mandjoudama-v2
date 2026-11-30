@@ -66,6 +66,13 @@ export function WorkGrid({ grid, counts, filter }: Props & { filter: Filter }) {
     () => items.flatMap((item) => (item.type === "project" && !item.project.soon ? [item.project] : [])),
     [items],
   );
+  // "2024 — 2026": the oldest and newest years among the cards shown.
+  const years = useMemo(() => {
+    const all = items.flatMap((item) => (item.type === "project" ? [Number(item.project.year)] : []));
+    if (all.length === 0) return "";
+    const [first, last] = [Math.min(...all), Math.max(...all)];
+    return first === last ? `${first}` : `${first} — ${last}`;
+  }, [items]);
 
   const sectionRef = useRef<HTMLElement>(null);
   const trigger = useRef<HTMLElement | null>(null);
@@ -171,7 +178,7 @@ export function WorkGrid({ grid, counts, filter }: Props & { filter: Filter }) {
         <h2 id="work-heading" className={styles.heading}>
           Selected work
         </h2>
-        <span className={styles.count}>{counts[filter]} projects · 2023 — 2026</span>
+        <span className={styles.count}>{counts[filter]} projects · {years}</span>
       </div>
 
       {columns ? (

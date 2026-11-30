@@ -49,10 +49,15 @@ async function toProject(slug: string, e: Entry): Promise<Project> {
     url: text(e.url),
     palette: { ...e.palette, chrome: text(e.palette.chrome), muted: text(e.palette.muted) },
     background: e.background ?? undefined,
+    // Real screens win over drawn ones; a still card shows the first, its lightbox all of them.
     slides:
-      preview.discriminant === "carousel"
-        ? preview.value.map((s) => ({ ink: text(s.ink), hero: pixels(s.hero) }))
-        : undefined,
+      e.device === "phone" && e.screens.length > 0
+        ? e.screens.map((screen) => ({ screen }))
+        : preview.discriminant === "carousel"
+          ? preview.value.map((s) => ({ ink: text(s.ink), hero: pixels(s.hero) }))
+          : undefined,
+    page:
+      e.device === "browser" && e.screens[0] ? { src: e.screens[0], ...(await sizeOf(e.screens[0], "", "")) } : undefined,
     before: preview.discriminant === "compare" ? preview.value : undefined,
     media:
       media.discriminant === "image"
@@ -70,7 +75,7 @@ async function toProject(slug: string, e: Entry): Promise<Project> {
           ...caseStudy.value,
           stack: [...caseStudy.value.stack],
           links: caseStudy.value.links.map((link) => ({ ...link })),
-          figures: [...caseStudy.value.figures],
+          figures: caseStudy.value.figures.map(({ caption, screen }) => ({ caption, screen: screen ?? undefined })),
         }
       : undefined,
   };
@@ -78,12 +83,21 @@ async function toProject(slug: string, e: Entry): Promise<Project> {
 
 const readGrid = cache(async () => (await reader.singletons.grid.readOrThrow()).items);
 
-/** Every project, in the home grid's order (projects left out of the grid come last, by title). */
+/** The home grid's project slugs, each mapped to its place in the grid. */
+const readRanks = cache(
+  async () =>
+    new Map((await readGrid()).flatMap((item, i) => (item.discriminant === "project" ? [[item.value, i] as const] : []))),
+);
+
+/**
+ * The projects on the home grid, in its order. An entry left out of the grid is a draft: no card, no case
+ * study page, no sitemap entry, not counted; adding it back to the grid in Keystatic publishes it again.
+ */
 export const getProjects = cache(async (): Promise<Project[]> => {
-  const [entries, grid] = await Promise.all([reader.collections.projects.all(), readGrid()]);
-  const rank = new Map(grid.flatMap((item, i) => (item.discriminant === "project" ? [[item.value, i] as const] : [])));
-  const projects = await Promise.all(entries.map(({ slug, entry }) => toProject(slug, entry)));
-  return projects.sort((a, b) => (rank.get(a.slug) ?? Infinity) - (rank.get(b.slug) ?? Infinity) || a.title.localeCompare(b.title));
+  const [entries, rank] = await Promise.all([reader.collections.projects.all(), readRanks()]);
+  const shown = entries.filter(({ slug }) => rank.has(slug));
+  const projects = await Promise.all(shown.map(({ slug, entry }) => toProject(slug, entry)));
+  return projects.sort((a, b) => rank.get(a.slug)! - rank.get(b.slug)!);
 });
 
 export async function getProject(slug: string) {
@@ -100,9 +114,10 @@ export const getGrid = cache(async (): Promise<GridItem[]> => {
   });
 });
 
-/** Projects per filter tab. Reads the entries only (no image sizes): the layout needs it on every page, 404s included. */
+/** The grid's projects per filter tab. Reads the entries only (no image sizes): the layout needs it on every page, 404s included. */
 export async function getProjectCounts(): Promise<ProjectCounts> {
-  const kinds = (await reader.collections.projects.all()).map(({ entry }) => entry.kind);
+  const [entries, rank] = await Promise.all([reader.collections.projects.all(), readRanks()]);
+  const kinds = entries.filter(({ slug }) => rank.has(slug)).map(({ entry }) => entry.kind);
   return {
     all: kinds.length,
     mobile: kinds.filter((kind) => kind === "mobile").length,

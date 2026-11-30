@@ -82,7 +82,11 @@ const projects = collection({
             ink: optionalColour("Accent", "Empty: the palette's accent."),
             hero: pixels("Hero height", "In px at the 185px base width. Empty: the default."),
           }),
-          { label: "Screens", itemLabel: (props) => `Screen${props.fields.ink.value ? ` · ${props.fields.ink.value}` : ""}` },
+          {
+            label: "Drawn screens",
+            description: "Used when the project has no real screens (below).",
+            itemLabel: (props) => `Screen${props.fields.ink.value ? ` · ${props.fields.ink.value}` : ""}`,
+          },
         ),
         compare: fields.object(
           {
@@ -93,6 +97,15 @@ const projects = collection({
           },
           { label: "Before palette", description: "Colours of the old design, under the slider." },
         ),
+      },
+    ),
+    screens: fields.array(
+      fields.image({ label: "Screenshot", directory: "public/work", publicPath: "/work/", validation: { isRequired: true } }),
+      {
+        label: "Real screens",
+        description:
+          "Phones: full-screen iPhone screenshots (about 1170 × 2532) shown inside the drawn phone; the card shows the first, a carousel steps through them all, the case study shows the first three. Browsers: one full-page screenshot (about 1800px wide) under the address bar; the video preview scrolls it. Empty: drawn screens.",
+        itemLabel: (props) => props.value?.filename ?? "Screenshot",
       },
     ),
     ratio: fields.text({
@@ -159,11 +172,22 @@ const projects = collection({
             }),
             { label: "Links", itemLabel: (props) => props.fields.label.value },
           ),
-          figures: fields.array(fields.text({ label: "Caption" }), {
-            label: "Figures",
-            description: "Captions of the mockups under the story.",
-            itemLabel: (props) => props.value,
-          }),
+          figures: fields.array(
+            fields.object({
+              caption: fields.text({ label: "Caption", validation: { isRequired: true } }),
+              screen: fields.image({
+                label: "Screenshot",
+                description: "Phones only. Empty: one of the project's screens.",
+                directory: "public/work",
+                publicPath: "/work/",
+              }),
+            }),
+            {
+              label: "Figures",
+              description: "The phones under the story, each with its caption.",
+              itemLabel: (props) => props.fields.caption.value,
+            },
+          ),
         },
         { label: "Case study" },
       ),

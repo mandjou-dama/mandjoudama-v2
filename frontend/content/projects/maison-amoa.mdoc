@@ -7,22 +7,60 @@ year: '2026'
 shipped: January 2026
 soon: false
 cta:
-  label: Visit site
-  href: https://maison-amoaa.com
+  label: Case study
+  href: /work/maison-amoa
 url: maison-amoaa.com
 preview:
   discriminant: still
+screens:
+  - /work/maison-amoa/screens/0.webp
 ratio: 4 / 5
 palette:
-  bg: '#231E19'
-  screen: '#F3EDE4'
-  ink: '#8C6A4A'
-  line: '#E0D5C6'
-  text: '#2A2018'
-  chrome: '#E6DDD1'
-  muted: '#6B5B4A'
+  bg: '#12241A'
+  screen: '#064C26'
+  ink: '#F9EFCF'
+  line: '#2E6A3E'
+  text: '#F9EFCF'
+  chrome: '#053D1F'
+  muted: '#9FB07A'
 media:
   discriminant: none
 caseStudy:
-  discriminant: false
+  discriminant: true
+  value:
+    summary: >-
+      A booking site for Maison Amoa, a private venue in Bamako rented by the
+      hour for photo shoots and celebrations, with a back office that follows
+      every booking and payment.
+    role: Full-stack development
+    platforms: Web
+    stack:
+      - Next.js
+      - React
+      - TypeScript
+      - Supabase
+      - Postgres
+      - Resend
+      - GSAP
+      - Vercel
+    links:
+      - label: Visit site
+        href: https://maison-amoaa.com
+    figures: []
 ---
+
+## Overview
+
+Maison Amoa is a private venue in Sirakôrô, Bamako, that people rent by the hour for photo shoots, henna parties, baby showers, birthdays and dinners, with a photographer if they want one. The site had to show the place and let clients book it themselves, in French, with prices in FCFA.
+
+## The challenge
+
+Two clients must never get the same room at the same time, and a change of rates must never alter a booking already made. Clients pay a 50% deposit by Orange Money rather than by card, so the site has to follow payments it never processes.
+
+## What I built
+
+- A seven-step booking flow: event, date, time, room, photographer and packages, contact details, then a summary, with the price in view the whole way.
+- Double bookings blocked by the database itself, with a Postgres exclusion constraint on time ranges that the form turns into a clear message.
+- Prices computed on the server and saved with each booking, so later rate changes never touch past bookings, covered by unit tests.
+- Confirmation emails to the client and to the venue on every booking, sent with Resend.
+- An admin area behind Supabase Auth for bookings, photographers and their packages, and room prices, with the money received against the money expected this month as deposits and balances come in.

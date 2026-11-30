@@ -434,6 +434,14 @@ export function Lightbox({ projects, index, onIndexChange, getOrigin, onClose }:
                       <span className={styles.thumbPicture}>
                         <Image src={picture} alt="" fill sizes="72px" />
                       </span>
+                    ) : p.device === "phone" && p.slides?.[0]?.screen ? (
+                      <span className={styles.thumbPhone}>
+                        <Image src={p.slides[0].screen} alt="" fill sizes="24px" />
+                      </span>
+                    ) : p.device === "browser" && p.page ? (
+                      <span className={styles.thumbBrowser}>
+                        <Image src={p.page.src} alt="" fill sizes="64px" />
+                      </span>
                     ) : (
                       <span className={p.device === "phone" ? styles.thumbPhone : styles.thumbBrowser} />
                     )}

@@ -149,7 +149,14 @@ export function ProjectCard({ project, onOpen }: Props) {
               style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
             />
           ) : project.device === "browser" ? (
-            <BrowserMockup ref={deviceRef} pageRef={pageRef} project={project} className={styles.deviceBrowser} anchor />
+            <BrowserMockup
+              ref={deviceRef}
+              pageRef={pageRef}
+              project={project}
+              className={styles.deviceBrowser}
+              sizes={SIZES}
+              anchor
+            />
           ) : (
             <PhoneMockup ref={deviceRef} project={project} slides={slides} index={index} className={styles.devicePhone} anchor />
           )}

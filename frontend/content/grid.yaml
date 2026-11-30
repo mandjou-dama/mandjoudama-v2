@@ -1,25 +1,25 @@
 items:
   - discriminant: project
-    value: kori-pay
+    value: bereet
   - discriminant: project
     value: maison-amoa
   - discriminant: music
   - discriminant: project
-    value: dily
+    value: kori-pay
   - discriminant: project
     value: bamako-art-gallery
   - discriminant: project
-    value: treize
+    value: minuit-app
   - discriminant: project
-    value: o-bambu-app
+    value: payme-finance
   - discriminant: time
   - discriminant: project
-    value: yumi
+    value: o-bambu-app
   - discriminant: project
-    value: o-bambu-web
+    value: minuit-web
   - discriminant: project
     value: kabakoo-app
   - discriminant: project
-    value: kabakoo-academies
+    value: tiecoura-ndaou
   - discriminant: project
-    value: coolfaces
+    value: o-bambu-web

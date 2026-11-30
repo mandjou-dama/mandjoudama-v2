@@ -14,8 +14,11 @@ export type Palette = {
   muted?: string;
 };
 
-/** One screen of a phone mockup; `hero` is the hero block height in px at the 185px base width. */
-export type Slide = { ink?: string; hero?: number };
+/**
+ * One screen of a phone mockup: a real screenshot (`screen`, a path in /public/work), or a drawn screen
+ * whose `hero` is the hero block height in px at the 185px base width.
+ */
+export type Slide = { ink?: string; hero?: number; screen?: string };
 
 /**
  * How the card previews the project:
@@ -37,7 +40,8 @@ export type CaseStudy = {
   platforms: string;
   stack: string[];
   links: { label: string; href: string }[];
-  figures: string[];
+  /** The phones under the story: a caption, and a real screenshot or else one of the project's screens. */
+  figures: { caption: string; screen?: string }[];
 };
 
 export type Project = {
@@ -61,6 +65,8 @@ export type Project = {
   /** Image behind the mockup in the card's picture (object-fit: cover); palette.bg shows without it. */
   background?: string;
   slides?: Slide[];
+  /** Browser mockups: a real full-page screenshot under the address bar (the video preview scrolls it). */
+  page?: { src: string; width: number; height: number };
   before?: Pick<Palette, "screen" | "ink" | "line" | "text">;
   media?: ProjectMedia;
   caseStudy?: CaseStudy;

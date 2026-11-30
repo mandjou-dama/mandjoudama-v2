@@ -471,9 +471,16 @@ $fine: "(hover: hover) and (pointer: fine)";
   width: 20px;
   height: 44px;
   margin-left: -10px;
-  border-radius: 6px;
+  overflow: hidden;
+  border-radius: 3px;
   background: var(--screen);
   box-shadow: 0 0 0 2px #0b0b0c;
+
+  // A real screen, top first: the thumbnail is too small to show it whole.
+  img {
+    object-fit: cover;
+    object-position: top;
+  }
 }
 
 // A real picture shows whole, inset from the edges: a tall phone shot would lose most of itself to cover.
@@ -492,6 +499,13 @@ $fine: "(hover: hover) and (pointer: fine)";
   left: 12px;
   width: 64px;
   height: 44px;
+  overflow: hidden;
   border-radius: 4px;
   background: var(--screen);
+
+  // A real page, top first.
+  img {
+    object-fit: cover;
+    object-position: top;
+  }
 }

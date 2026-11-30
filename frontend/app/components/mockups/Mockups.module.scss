@@ -11,11 +11,13 @@
   aspect-ratio: 9 / 19.5;
 }
 
+// Corners and island follow a real iPhone: the display's corner radius is 12–14% of its width (47–55pt on a
+// 390–393pt screen), the frame's corner runs concentric to it, and the island sits 11pt from the top.
 .phoneFrame {
   position: absolute;
   inset: 0;
   padding: 3.24cqw;
-  border-radius: 20.5cqw;
+  border-radius: 15.4cqw;
   background: #0b0b0c;
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.14),
@@ -25,7 +27,7 @@
 .phoneScreen {
   position: relative;
   height: 100%;
-  border-radius: 17.3cqw;
+  border-radius: 12.2cqw;
   overflow: hidden;
   background: var(--screen);
 }
@@ -33,11 +35,11 @@
 .island {
   position: absolute;
   z-index: 1;
-  top: 5.4cqw;
+  top: 2.6cqw;
   left: 34%;
   width: 32%;
-  height: 9.2cqw;
-  border-radius: 5.4cqw;
+  height: 8.8cqw;
+  border-radius: 4.4cqw;
   background: #000;
 }
 
@@ -48,6 +50,17 @@
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
+  }
+}
+
+// A real screenshot: the screen is a touch narrower than an iPhone's (0.445 vs 0.462), so it loses a sliver
+// at each side rather than any of its top or bottom.
+.shot {
+  position: relative;
+  flex: 0 0 100%;
+
+  img {
+    object-fit: cover;
   }
 }
 
@@ -282,6 +295,17 @@
   line-height: 4.6cqw;
   color: var(--muted);
   white-space: nowrap;
+}
+
+// A real full-page screenshot, as wide as the window; the window crops what runs below it.
+.pageShot {
+  will-change: transform;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
 }
 
 .page {
