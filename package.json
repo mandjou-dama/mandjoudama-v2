@@ -1,15 +1,33 @@
 {
-  "name": "mandjoudamacom",
-  "description": "Mandjou Dama's personal portfolio built with Next.js and Supabase",
+  "name": "mandjoudama",
+  "private": true,
   "scripts": {
-    "dev": "npm run dev --workspace=frontend"
+    "predev": "npm run",
+    "dev": "next dev",
+    "prebuild": "npm run",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint ."
   },
-  "bugs": {
-    "url": "https://github.com/mandjou-dama/mandjoudama-v2/issues"
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "@keystatic/core": "^0.6.9",
+    "@keystatic/next": "^5.0.5",
+    "@markdoc/markdoc": "^0.4.0",
+    "@supabase/supabase-js": "^2.52.0",
+    "gsap": "^3.15.0",
+    "image-size": "^2.0.4",
+    "next": "^16.4.6",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
   },
-  "homepage": "https://mandjoudama.com",
-  "workspaces": [
-    "frontend"
-  ],
-  "packageManager": "pnpm@11.7.0+sha512.19cc852c120c7125760f2443ee6be0ca5b40f9f50598de1a09a1f177503e010e57c23c77646e01e761de59bf874fb22a3398c33ab9691fc13eb946b6f0f4d620"
+  "devDependencies": {
+    "@types/node": "^20.17.17",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
+    "sass": "^1.89.2",
+    "typescript": "5.6.3"
+  }
 }

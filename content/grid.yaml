@@ -1,0 +1,31 @@
+items:
+  - discriminant: project
+    value: bereet
+  - discriminant: project
+    value: maison-amoa
+  - discriminant: music
+  - discriminant: project
+    value: kori-pay
+  - discriminant: project
+    value: bazaar
+  - discriminant: project
+    value: bamako-art-gallery
+  - discriminant: project
+    value: minuit-app
+  - discriminant: project
+    value: payme-finance
+  - discriminant: project
+    value: payme-business
+  - discriminant: time
+  - discriminant: project
+    value: o-bambu-app
+  - discriminant: project
+    value: minuit-web
+  - discriminant: project
+    value: kabakoo-app
+  - discriminant: project
+    value: tiecoura-ndaou
+  - discriminant: project
+    value: o-bambu-web
+  - discriminant: project
+    value: kori-web

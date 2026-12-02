@@ -1,0 +1,76 @@
+---
+title: Bereet
+kind: mobile
+device: phone
+meta: Comic reader · iOS & Mac
+year: '2026'
+shipped: November 2026
+soon: false
+cta:
+  label: Case study
+  href: /work/bereet
+preview:
+  discriminant: carousel
+  value: []
+screens:
+  - /work/bereet/screens/0.webp
+  - /work/bereet/screens/1.webp
+  - /work/bereet/screens/2.webp
+ratio: 9 / 16
+palette:
+  bg: '#2A1C0E'
+  screen: '#0B0C10'
+  ink: '#FF9A2E'
+  line: '#262A33'
+  text: '#F4F5F7'
+media:
+  discriminant: none
+caseStudy:
+  discriminant: true
+  value:
+    summary: >-
+      A reader for the manga, comics and webtoons people already own, on iPhone,
+      iPad and Mac. I designed, built and shipped it on my own, from the reading
+      engine to the App Store launch.
+    role: Design & development
+    platforms: iPhone · iPad · Mac
+    stack:
+      - Swift
+      - SwiftUI
+      - UIKit
+      - SwiftData
+      - StoreKit 2
+      - Vision
+      - Cloudflare Workers
+      - Claude
+    links:
+      - label: App Store
+        href: https://apps.apple.com/app/id6833291773
+      - label: Website
+        href: https://bereet.app
+    figures:
+      - caption: Speech bubbles translated on the page
+        screen: /work/bereet/caseStudy/value/figures/0/screen.webp
+      - caption: Reading history, day by day
+        screen: /work/bereet/caseStudy/value/figures/1/screen.webp
+---
+
+## Overview
+
+Bereet brings the manga, bandes dessinées, comics and webtoons someone already owns into one library: from the Files app, Komga and Kavita servers, Dropbox, Google Drive, WebDAV or a Wi-Fi transfer. It reads them page by page, panel by panel or as a vertical strip, and can translate the speech bubbles right on the page.
+
+## The challenge
+
+Comic files are awkward. They come as CBZ, CBR, CB7 or PDF, scans can weigh hundreds of megabytes, webtoon strips run 15,000 pixels tall, and manga read right to left. The reader had to open any of them quickly and stay smooth on an older iPhone, and translation had to work without the pages ever leaving the device.
+
+## What I built
+
+- A reading engine, as its own Swift package, that decodes CBZ, CBR, CB7, CBT and PDF. The RAR and 7z decoders are compiled with memory-safety hardening, and solid archives are only read as far as the cover for thumbnails.
+- Smart Reading: a panel detector that splits each page along its gutters, slanted manga gutters included, and moves panel by panel in either reading direction.
+- A webtoon mode that decodes one tall strip at a time and keeps only the visible tiles in memory.
+- Bubble translation: Vision reads the text on the device, a Cloudflare Worker translates it with Claude, and the translation is laid out inside the bubble. The Worker checks the StoreKit purchase proof itself, without a round trip to Apple.
+- iCloud sync that identifies books by their content rather than their file path, so progress follows the same book across devices.
+
+## Launch
+
+Bereet 1.0 shipped on the App Store in November 2026 for iPhone, iPad and Mac, with a Pro tier on StoreKit 2, a Continue Reading widget, Siri Shortcuts, Spotlight and Files thumbnails, and a full accessibility pass: VoiceOver, Voice Control, Dynamic Type and Increase Contrast.
