@@ -269,16 +269,21 @@
     0 40px 80px -20px rgba(0, 0, 0, 0.7);
 }
 
+// The bar scales with the window on cards, then stops growing at a real browser's size (a 38px bar,
+// reached at a 475px-wide window), so the lightbox and case study windows don't get a giant bar.
 .chrome {
+  // Above the page, which slides up under it when the preview scrolls.
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
-  gap: 1.9cqw;
-  height: 8cqw;
-  padding: 0 3.1cqw;
+  gap: min(1.9cqw, 9px);
+  height: min(8cqw, 38px);
+  padding: 0 min(3.1cqw, 15px);
   background: var(--chrome);
 
   > span:not(.url) {
-    width: 2.2cqw;
+    width: min(2.2cqw, 10px);
     aspect-ratio: 1;
     border-radius: 50%;
     background: rgba(128, 128, 128, 0.5);
@@ -286,13 +291,13 @@
 }
 
 .url {
-  margin-left: 3.7cqw;
-  padding: 0 3.1cqw;
-  border-radius: 2.3cqw;
+  margin-left: min(3.7cqw, 18px);
+  padding: 0 min(3.1cqw, 15px);
+  border-radius: min(2.3cqw, 11px);
   background: var(--line);
   font-family: var(--font-mono);
-  font-size: 2.8cqw;
-  line-height: 4.6cqw;
+  font-size: min(2.8cqw, 13px);
+  line-height: min(4.6cqw, 22px);
   color: var(--muted);
   white-space: nowrap;
 }

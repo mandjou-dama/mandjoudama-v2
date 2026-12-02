@@ -13,7 +13,7 @@ import { PhotoRow } from "./PhotoRow";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Mandjou Dama started as a frontend developer in 2019, moved into UX/UI design, and now ships mobile and web apps with React Native, Expo and Next.js.",
+    "Mandjou Dama started as a frontend developer in 2019, moved into UX/UI design, and now ships mobile and web apps with React Native, Expo, Next.js and Swift.",
   alternates: { canonical: "/about" },
 };
 
@@ -41,7 +41,8 @@ export default function AboutPage() {
         <p className={styles.text} data-reveal="">
           I started writing code in 2019 as a frontend developer at Elim Communication. In 2021 I moved into UX/UI
           design at Kabakoo Academies, then went back to code with a designer’s eye. Since then I’ve been shipping
-          mobile and web apps with React Native, Expo and Next.js — from the first Figma frame to the store release.
+          mobile and web apps with React Native, Expo and Next.js, and lately native iOS apps with Swift — from the
+          first Figma frame to the store release.
         </p>
         <p className={styles.text} data-reveal="">
           I’ve shipped products for{" "}
@@ -77,7 +78,7 @@ export default function AboutPage() {
                   {job.role} <span className={styles.employer}>· {job.employer}</span>
                 </span>
                 <span className={[styles.period, job.current && styles.now].filter(Boolean).join(" ")}>
-                  {job.current ? "Now" : job.period}
+                  {job.current ? (job.since ? `${job.since} — Now` : "Now") : job.period}
                 </span>
               </li>
             ))}
@@ -103,7 +104,7 @@ export default function AboutPage() {
         </section>
 
         <p className={styles.text} style={{ marginTop: 16 }} data-reveal="">
-          Outside of work, I enjoy [your hobbies] — and whatever is on repeat in my headphones.
+          Outside of work, I enjoy manga and cinema — and whatever is on repeat in my headphones.
         </p>
         <div data-reveal="">
           <NowPlayingRow />

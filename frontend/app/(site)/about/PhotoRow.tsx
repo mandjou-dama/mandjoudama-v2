@@ -12,7 +12,6 @@ const photos = [
   { tilt: -3, src: "/images/about/portrait.jpg" },
   { tilt: 2, drop: 10, src: "/images/about/portrait-studio.jpg" },
   { tilt: -1.5, src: "/images/about/portrait-sky.jpg" },
-  { tilt: 3, drop: 6 },
 ];
 
 /**
@@ -102,7 +101,7 @@ export function PhotoRow() {
           style={{ "--tilt": `${photo.tilt}deg`, "--drop": photo.drop ? `${photo.drop}px` : undefined } as CSSProperties}
         >
           <span className={styles.card}>
-            {photo.src ? <Image src={photo.src} alt="" fill sizes="(min-width: 760px) 180px, 25vw" /> : "[Photo]"}
+            <Image src={photo.src} alt="" fill sizes="(min-width: 604px) 180px, 33vw" />
           </span>
         </span>
       ))}

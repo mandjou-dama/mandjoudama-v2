@@ -35,6 +35,11 @@ $still: ":global(:root:not([data-scrolling]))";
       padding-bottom: 8px;
       background: var(--card-hover);
     }
+
+    // A carousel keeps its label open, so its stepper and play button are always there.
+    &[data-open] {
+      padding-bottom: 8px;
+    }
   }
 }
 
@@ -129,6 +134,7 @@ $still: ":global(:root:not([data-scrolling]))";
 
   #{$still} .card:hover .label,
   .card[data-held] .label,
+  .card[data-open] .label,
   .card:focus-within .label {
     grid-template-rows: 1fr;
   }
@@ -145,6 +151,7 @@ $still: ":global(:root:not([data-scrolling]))";
 
   #{$still} .card:hover .title,
   .card[data-held] .title,
+  .card[data-open] .title,
   .card:focus-within .title {
     opacity: 1;
   }

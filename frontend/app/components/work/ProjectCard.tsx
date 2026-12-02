@@ -19,7 +19,7 @@ type Props = {
   onOpen?: (request: OpenRequest) => void;
 };
 
-const STEP_SECONDS = 3.2;
+const STEP_SECONDS = 5.5;
 const SIZES = "(min-width: 1200px) 25vw, (min-width: 880px) 33vw, (min-width: 560px) 50vw, 100vw";
 
 export function ProjectCard({ project, onOpen }: Props) {
@@ -35,11 +35,17 @@ export function ProjectCard({ project, onOpen }: Props) {
   const stepTween = useRef<gsap.core.Tween | null>(null);
 
   const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(false);
+  const [onScreen, setOnScreen] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
+  // The visitor's own play / pause; null until they press the button.
+  const [paused, setPaused] = useState<boolean | null>(null);
 
   const slides = project.slides ?? [{}];
   const isCarousel = project.preview === "carousel" && slides.length > 1;
   const isVideo = project.preview === "video";
+  // Carousels play on their own while the card is on screen, unless motion is reduced;
+  // scrolling pages wait for the play button.
+  const playing = isCarousel ? onScreen && !(paused ?? reduceMotion) : paused === false;
   const isCompare = project.preview === "compare" && !!project.before;
   const openable = !project.soon && !isCompare;
   // Like the reference, only static cards zoom their picture on hover; interactive ones keep still.
@@ -91,6 +97,17 @@ export function ProjectCard({ project, onOpen }: Props) {
   );
 
   useEffect(() => {
+    if (!isCarousel) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const observer = new IntersectionObserver(([entry]) => {
+      setReduceMotion(reduce.matches);
+      setOnScreen(entry.isIntersecting);
+    }, { threshold: 0.35 });
+    observer.observe(rootRef.current!);
+    return () => observer.disconnect();
+  }, [isCarousel]);
+
+  useEffect(() => {
     stepTween.current?.paused(!playing);
     if (pageTween.current) pageTween.current.paused(!playing);
     const video = videoRef.current;
@@ -119,7 +136,7 @@ export function ProjectCard({ project, onOpen }: Props) {
   } as CSSProperties;
 
   return (
-    <article ref={rootRef} className={styles.card} data-reveal="">
+    <article ref={rootRef} className={styles.card} data-reveal="" data-open={isCarousel ? "" : undefined}>
       <div
         ref={mediaRef}
         className={styles.media}
@@ -222,7 +239,7 @@ export function ProjectCard({ project, onOpen }: Props) {
                 type="button"
                 className={styles.round}
                 aria-label={`${playing ? "Pause" : "Play"} ${isCarousel ? "carousel" : "preview"}`}
-                onClick={() => setPlaying((p) => !p)}
+                onClick={() => setPaused(playing)}
               >
                 {playing ? <Pause /> : <Play />}
               </button>

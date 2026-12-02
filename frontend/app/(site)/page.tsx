@@ -43,8 +43,9 @@ const jsonLd = {
       },
       knowsLanguage: ["fr", "en"],
       knowsAbout: stacks,
+      // Current employers only: freelancing is not an organization.
       worksFor: experiences
-        .filter(({ current }) => current)
+        .filter(({ current, employer }) => current && employer !== "Freelance")
         .map(({ employer }) => ({ "@type": "Organization", name: employer })),
       sameAs: siteConfig.socials.map(({ href }) => href),
     },
