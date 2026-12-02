@@ -9,3 +9,5 @@ next-env.d.ts
 README.md
 Dockerfile
 .dockerignore
+.claude
+skills-lock.json

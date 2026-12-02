@@ -1,12 +1,12 @@
 import { collection, config, fields, singleton } from "@keystatic/core";
 
 // Admin at /keystatic. Locally it edits the files in content/ directly; in production it commits
-// them to GitHub (the app lives in frontend/), and Vercel redeploys. NEXT_PUBLIC_KEYSTATIC_STORAGE=github
-// runs GitHub mode locally, for the one-time GitHub App setup.
+// them to GitHub, and Dokploy redeploys. NEXT_PUBLIC_KEYSTATIC_STORAGE=github runs GitHub mode locally,
+// for the one-time GitHub App setup.
 const storage =
   process.env.NODE_ENV === "development" && process.env.NEXT_PUBLIC_KEYSTATIC_STORAGE !== "github"
     ? ({ kind: "local" } as const)
-    : ({ kind: "github", repo: "mandjou-dama/mandjoudama-v2", pathPrefix: "frontend" } as const);
+    : ({ kind: "github", repo: "mandjou-dama/mandjoudama-v2" } as const);
 
 const hex = /^#[0-9A-Fa-f]{6}$/;
 const colour = (label: string, description?: string) =>

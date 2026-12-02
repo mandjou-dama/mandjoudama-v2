@@ -9,6 +9,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Agent skills (scripts and assets), not part of the site.
+    ".claude/**",
   ]),
 ]);
 
