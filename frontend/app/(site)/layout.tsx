@@ -1,6 +1,5 @@
 import "./globals.css";
 
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import { Figtree, Inter } from "next/font/google";
 import localFont from "next/font/local";
@@ -99,7 +98,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader counts={counts} />
         <main>{children}</main>
         <SiteFooter />
-        <SpeedInsights />
       </body>
     </html>
   );

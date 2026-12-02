@@ -14,7 +14,7 @@ It showcases my work, projects, and skills across mobile and web development.
 ## 🛠️ Tech Stack
 - **Frontend:** Next.js, TypeScript, SCSS Modules
 - **Backend / Data:** Supabase (PostgreSQL)
-- **Deployment:** Vercel
+- **Deployment:** Docker on an Oracle VPS, with Dokploy
 - **Design:** Figma
 
 [**Link to it**](https://mandjoudama.com)

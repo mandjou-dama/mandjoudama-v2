@@ -29,8 +29,20 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The site runs as a Docker container on the Oracle VPS, managed by Dokploy, which rebuilds it on every push to `main` (Keystatic's commits included).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Dokploy app:** GitHub provider, branch `main`, build path `/frontend`, build type Dockerfile.
+- **Build arguments** (written into the JavaScript at build time): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`.
+- **Environment** (read at runtime): `SUPABASE_SERVICE_ROLE_KEY`, `NOW_PLAYING_TOKEN`, `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`.
+- **Domains:** `www.mandjoudama.com` and `mandjoudama.com`, port 3000, HTTPS with Let's Encrypt. The app sends the bare domain to `www`.
+
+To try the image locally:
+
+```bash
+docker build -t mandjoudama --build-arg NEXT_PUBLIC_SUPABASE_URL=… --build-arg NEXT_PUBLIC_SUPABASE_ANON_KEY=… .
+docker run --rm -p 3000:3000 --env-file .env.docker mandjoudama
+```
+
+`.env.docker` (git-ignored, like every `.env.*`) holds the runtime variables above, one `KEY=value` per line and without quotes: Docker keeps quotes as part of the value.

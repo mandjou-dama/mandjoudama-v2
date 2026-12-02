@@ -1,5 +1,5 @@
 export const siteConfig = {
-  url: "https://mandjoudama.com",
+  url: "https://www.mandjoudama.com",
   name: "Mandjou Dama",
   jobTitle: "Mobile & Frontend Developer",
   description:
